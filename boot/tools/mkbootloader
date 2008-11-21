@@ -1,0 +1,22 @@
+#!/bin/sh
+
+INSTALL="$1"
+
+if [ -z "$OUT" ] ; then
+	echo "Your build environment is not set up.";
+	exit 1;
+fi;
+
+if [ "$INSTALL" = "" ]
+then
+	INSTALL="$OUT"
+fi
+
+echo header: $INSTALL/appsboothd.mbn
+echo binary: $INSTALL/appsboot.mbn
+
+cp -f $OUT/usbloader $INSTALL/appsboot.mbn
+$OUT/../../../host/linux-x86/bin/mkheader $OUT/usbloader $INSTALL/appsboothd.mbn
+
+
+
