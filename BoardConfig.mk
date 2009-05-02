@@ -1,18 +1,39 @@
+# Copyright (c) 2009, Code Aurora Forum.
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+# http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#
+
+#
 # config.mk
-# 
+#
 # Product-specific compile-time definitions.
 #
 
-# BOARD_GPS_LIBRARIES := libgps
+ifneq ($(BUILD_TINY_ANDROID), true)
+	#enabling the qcom  new libgps
+	BOARD_GPS_LIBRARIES := libloc_api
 
-BOARD_CAMERA_LIBRARIES := libcamera
+	BOARD_HAVE_BLUETOOTH := true
+	BOARD_CAMERA_LIBRARIES := libcamera
+endif   # !BUILD_TINY_ANDROID
 
-BOARD_OPENCORE_LIBRARIES := libOmxCore
-BOARD_OPENCORE_FLAGS := -DHARDWARE_OMX=1
+BOARD_USES_QCOM_HARDWARE := true
+BOARD_USES_QCOM_7x_CHIPSET := true
 
 TARGET_NO_BOOTLOADER := true
-TARGET_NO_KERNEL := true
+TARGET_NO_KERNEL := false
 TARGET_NO_RADIOIMAGE := true
+BOARD_USES_ADRENO_130 := true
 
 TARGET_BOOTLOADER_LIBS := \
 	libboot_board_surf \
@@ -20,6 +41,6 @@ TARGET_BOOTLOADER_LIBS := \
 	libboot_arch_armv6
 
 TARGET_BOOTLOADER_LINK_SCRIPT := \
-	vendor/qcom/surf/boot/boot.ld
+	vendor/qcom/$(TARGET_PRODUCT)/boot/boot.ld
 
-BOARD_KERNEL_CMDLINE := mem=110M console=ttyMSM0,115200n8
+BOARD_KERNEL_CMDLINE := mem=108M console=ttyMSM2,115200n8 androidboot.hardware=qcom

@@ -8,7 +8,7 @@ local &arg_extra
 local &arg_size
 
 local &result
-local &img_size
+global &img_size
 local &status
 
 ENTRY &arg_ptn &arg_img &arg_extra
@@ -61,7 +61,10 @@ else
 
 &arg_ptn="flash:&arg_ptn"
 
-do debug &arg_ptn 0x10001000 &img_size
+if ("&arg_extra"!="dont_flash")
+(
+  do debug &arg_ptn 0x10001000 &img_size
+)
 
 entry &result
 enddo &result
