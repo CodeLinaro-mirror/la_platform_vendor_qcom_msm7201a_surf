@@ -18,22 +18,27 @@
 #
 # Product-specific compile-time definitions.
 #
+ifeq ($(QC_PROP),true)
+    BOARD_USES_QCOM_HARDWARE := true
+    BOARD_USES_QCOM_7x_CHIPSET := true
+    BOARD_USES_ADRENO_130 := true
+    
+    ifneq ($(BUILD_TINY_ANDROID), true)
+    #enabling the qcom  new libgps
+    BOARD_GPS_LIBRARIES := libloc_api
+    BOARD_HAVE_BLUETOOTH := true
+    BOARD_CAMERA_LIBRARIES := libcamera
+    endif   # !BUILD_TINY_ANDROID
 
-ifneq ($(BUILD_TINY_ANDROID), true)
-	#enabling the qcom  new libgps
-	BOARD_GPS_LIBRARIES := libloc_api
+else
+    BOARD_USES_GENERIC_AUDIO := true
+    USE_CAMERA_STUB := true
 
-	BOARD_HAVE_BLUETOOTH := true
-	BOARD_CAMERA_LIBRARIES := libcamera
-endif   # !BUILD_TINY_ANDROID
-
-BOARD_USES_QCOM_HARDWARE := true
-BOARD_USES_QCOM_7x_CHIPSET := true
+endif # QC_PROP
 
 TARGET_NO_BOOTLOADER := true
 TARGET_NO_KERNEL := false
 TARGET_NO_RADIOIMAGE := true
-BOARD_USES_ADRENO_130 := true
 
 TARGET_BOOTLOADER_LIBS := \
 	libboot_board_surf \
