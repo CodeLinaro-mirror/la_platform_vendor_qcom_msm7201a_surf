@@ -63,12 +63,11 @@ void board_init()
             flash_add_ptn(PTABLE + n);
         }
     }
-#ifdef BOOT_DEBUG
-    clock_enable(UART3_CLK);
-    clock_set_rate(UART3_CLK, 19200000 / 4);
 
-    uart_init(2);
-#endif
+    clock_enable(UART1_CLK);
+    clock_set_rate(UART1_CLK, 19200000 / 4);
+
+    uart_init(0);
 }
 
 void board_usb_init(void)
